@@ -1,0 +1,35 @@
+type: vmcp
+entryKey: usgs-spatcat
+displayName: Spatial Data Catalog
+icon: https://raw.githubusercontent.com/GSA-TTS/mcp-server-hub-catalog/main/icons/usgs_spatcat.png
+description: |
+  Explore public USGS geospatial layers and supported vector/raster analysis
+  through the authenticated cloud.gov gateway. Includes backend documentation
+  skills for data preparation and BIL mined-lands collection-guided selection;
+  skill forwarding through this vMCP remains to be verified. Catalog and query
+  inputs are sent to public USGS APIs. Use approved public research inputs only;
+  check coverage, currency, capabilities, and per-layer errors. No conversion,
+  uploads, or catalog writes. Pilot; not authorized for production use.
+components:
+  - id: usgs-spatcat
+    name: Spatial Data Catalog
+    mcpServerCatalogEntryKey: obot-usgs-spatcat
+profiles:
+  - name: everyone
+    subjects:
+      - type: selector
+        id: "*"
+    vmcpPermissions:
+      allowedComponents:
+        usgs-spatcat:
+          allowedTools:
+            - usgs_spatcat_search_layers
+            - usgs_spatcat_get_layer
+            - usgs_spatcat_list_spatial_layers
+            - usgs_spatcat_get_sublayers
+            - usgs_spatcat_get_native_resolution
+            - usgs_spatcat_intersect_layers
+            - usgs_spatcat_distance_to_layers
+            - usgs_spatcat_query_attributes
+            - usgs_spatcat_list_analysis_modules
+            - usgs_spatcat_analyze_point
