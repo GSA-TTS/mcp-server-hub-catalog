@@ -6,7 +6,8 @@ description: |
   Explore public USGS geospatial layers and supported vector/raster analysis
   through the authenticated cloud.gov gateway. Includes backend documentation
   skills for data preparation and BIL mined-lands collection-guided selection;
-  skill forwarding through this vMCP remains to be verified. Catalog and query
+  production MCP client tool and skill access was operator-verified on 2026-11-30.
+  Catalog and query
   inputs are sent to public USGS APIs. Use approved public research inputs only;
   check coverage, currency, capabilities, and per-layer errors. No conversion,
   uploads, or catalog writes. Pilot; not authorized for production use.
