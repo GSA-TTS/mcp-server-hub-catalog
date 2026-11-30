@@ -1,0 +1,47 @@
+name: Spatial Data Catalog Internal
+entryKey: obot-usgs-spatcat
+serverUserType: multiUser
+shortDescription: Internal cloud.gov component for USGS geospatial discovery and analysis
+description: |
+  Private Spatial Data Catalog MCP component. Users connect through the paired
+  Spatial Data Catalog vMCP, not directly to this implementation entry.
+  Queries public USGS catalog and Analysis APIs; inputs leave the hub boundary
+  for those services. Use approved public research inputs only. All ten tools
+  are read-only, but analysis can incur backend compute cost. Check per-layer
+  capabilities, errors, coverage, and currency; results are not site-safety
+  determinations. Pilot; not authorized for production use.
+metadata:
+  categories: Government, Research, Environment
+  allow-multiple: "false"
+repoURL: https://github.com/GSA-TTS/mcp-server-usgs-spatcat
+icon: https://raw.githubusercontent.com/GSA-TTS/mcp-server-hub-catalog/main/icons/usgs_spatcat.png
+runtime: remote
+remoteConfig:
+  fixedURL: http://mcp-usgs-spatcat.apps.internal:8080/mcp
+toolPreview:
+  - name: usgs_spatcat_search_layers
+    description: Search catalog names/descriptions or browse with filters.
+    params:
+      query: Optional search text
+      category: Optional catalog category code
+      service_type: Optional service type code
+      limit: Page size, default 20, max 100
+      offset: Zero-based offset
+  - name: usgs_spatcat_get_layer
+    description: Retrieve full layer metadata and endpoints by layer_id.
+  - name: usgs_spatcat_list_spatial_layers
+    description: Category summaries and compact paginated spatial discovery.
+  - name: usgs_spatcat_get_sublayers
+    description: Inspect Esri MapServer sublayers and optional fields.
+  - name: usgs_spatcat_get_native_resolution
+    description: Probe a WCS layer's native pixel resolution, not a COG validator.
+  - name: usgs_spatcat_intersect_layers
+    description: Intersect WGS84 geometry; feature geometry defaults to null locally.
+  - name: usgs_spatcat_distance_to_layers
+    description: Find nearest vector features; raster distance is unsupported.
+  - name: usgs_spatcat_query_attributes
+    description: Query Esri attributes with restricted read-only filter syntax.
+  - name: usgs_spatcat_list_analysis_modules
+    description: Discover available module identifiers before point analysis.
+  - name: usgs_spatcat_analyze_point
+    description: Run selected or all modules at a WGS84 point.
