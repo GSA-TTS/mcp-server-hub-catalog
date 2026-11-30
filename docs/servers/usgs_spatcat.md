@@ -9,9 +9,10 @@ related_files: [catalog/cloudgov/usgs_spatcat.yaml, catalog/cloudgov/usgs_spatca
 
 # Spatial Data Catalog
 
-**Status: application running according to the operator; live gateway verification
-pending. Pilot, not authorized for production use.** No raw deployment output
-was supplied; this is not independent verification of routes, policies, or access.
+**Status: production gateway tool and skill access live tested, operator-reported
+on 2026-11-30. Pilot, not authorized for production use.** Raw client/CF outputs
+were not supplied; infrastructure and denial-path checks remain unverified.
+Here, "production" identifies the gateway environment, not production authorization.
 
 ## Purpose and boundary
 
@@ -28,7 +29,7 @@ approval for sensitive geometry, site information, or production use.
 - Component: [Spatial Data Catalog Internal](../../catalog/cloudgov/usgs_spatcat.yaml)
 - Product: [Spatial Data Catalog vMCP](../../catalog/cloudgov/usgs_spatcat_vmcp.yaml)
 
-## Planned deployment and access
+## Deployment configuration and access
 
 Org `gsa-10x-prototyping`, space `mcp.server.hub`, app `mcp-usgs-spatcat`.
 Only route: `mcp-usgs-spatcat.apps.internal`; `/mcp` and `/health`, expected port
@@ -37,9 +38,10 @@ Image supplied by operator:
 `ghcr.io/gsa-tts/mcp-server-usgs-spatcat@sha256:ac8b16bd700cbc181e1807d0671cd928d35c3a693a79019e324f7df93804e272`.
 Public image availability is operator-reported, not independently verified here.
 
-C2C allows the test source `mcp-server-hub-test` first, and production source
-`mcp-server-hub` only after explicit approval, each TCP 8080 to this destination.
-No public backend route; no blanket network policies. Backend authentication is
+The intended C2C policies permit test source `mcp-server-hub-test` and production
+source `mcp-server-hub`, each TCP 8080 to this destination. Their exact scope
+has not been independently checked. The intended configuration has no public
+backend route and no blanket network policies. Backend authentication is
 provided by network isolation and gateway authentication, not server code.
 The everyone profile grants the explicit ten-tool allowlist to authenticated
 Obot users; future tools are not automatically exposed. No user configuration
@@ -64,28 +66,44 @@ counts/warnings. Empty results are not site-safety or completeness determination
 Backend publishes `spatcat-data-preparation` and `mined-lands-assessment` skills
 over resources/Skills extension. The latter includes a manually maintained
 37-layer website snapshot, not live collection membership or a validated
-scientific methodology. **Skill/resource forwarding by Obot vMCP is unverified**;
-do not promise availability to tool-only clients or add broader tool permissions
-as a workaround. Confirm both SKILL.md files and collection reference can be read.
+scientific methodology. The operator confirmed skill access through a production
+MCP client on 2026-11-30 in response to a check covering both served skills and
+the collection reference. No raw resource reads or negotiated extension details
+were supplied. This confirms that tested client path, not universal support for
+tool-only clients or every gateway protocol mode.
 
 ## Tracked acceptance gates
 
-The operator reported application startup success on 2026-11-30. No CF command
-output was supplied. The following checks remain **PENDING/BLOCKED**:
+### Operator-reported passes (2026-11-30)
 
-- Image architecture/digest, CF startup, process port, internal-only routes.
+- Application deployed and running; catalog addition merged in PR #73.
+- Live connection from an MCP client through the production gateway.
+- Tool discovery and at least one successful tool call.
+- Skill access, including the requested check of both skills and collection reference.
+
+The operator identified the production gateway, not the test gateway. The exact
+client/authentication method, tool name/arguments, full ten-tool inventory, and
+raw outputs were not supplied. Do not infer an exhaustive tool test or a specific
+search_layers invocation from this confirmation.
+
+### Remaining evidence and checks
+
+The following checks remain **PENDING/BLOCKED**:
+
+- Deployed image architecture/digest, process port, internal-only routes, and
+  independent CF health/startup evidence.
 - Test C2C policy, health from test gateway, unrelated sources denied.
-- Catalog reconciliation, ten tools through the test vMCP, a real bounded
-  search_layers call with successful data, and external authenticated client.
+- Test-gateway tool/call/client checks, if that environment is used for acceptance.
+- Exact production tool allowlist and recorded bounded discovery-call output.
 - Unauthenticated gateway rejection; no public backend route.
-- Skills discovery/resource reads through gateway; BLOCKED if unsupported.
-- Production policy and equivalent production-gateway checks after approval.
+- Production C2C scope and health from the production gateway.
 
 Static YAML/reference/icon validation is recorded separately from live results.
 The supplied source logo is retained in the operator checkout; this listing uses
 a centered, transparent-padded 128×128 PNG generated with the hub icon script.
 No deployment, policy, credentials, or visibility changes were made by preparing
-these files. Human review of AI-assisted configuration is required before merge.
+these files. Human review of AI-assisted configuration remains required;
+functional verification does not establish production or sensitive-data approval.
 
 ## Rollback
 
